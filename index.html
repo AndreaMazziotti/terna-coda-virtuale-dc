@@ -61,63 +61,86 @@ h1,h2,h3{text-wrap:balance;}
 :focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ---- [1] banda brand + header ---- */
-.band{
-  position:relative; overflow:hidden; color:#fff;
+/* ---- [1] shell applicativa: sidebar sinistra + area principale ---- */
+.app{display:grid; grid-template-columns:238px minmax(0,1fr); min-height:100vh;}
+.side{
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  display:flex; flex-direction:column; gap:24px;
+  padding:22px 14px 16px; color:#fff;
   background:
-    radial-gradient(1000px 460px at 88% -65%, rgba(57,198,243,.30), transparent 62%),
-    radial-gradient(760px 400px at -8% 130%, rgba(57,198,243,.12), transparent 55%),
-    linear-gradient(118deg, var(--band-a) 0%, var(--band-b) 52%, var(--band-c) 100%);
-  padding-bottom:96px;
+    radial-gradient(520px 320px at 130% -6%, rgba(57,198,243,.24), transparent 62%),
+    radial-gradient(420px 300px at -30% 112%, rgba(57,198,243,.10), transparent 58%),
+    linear-gradient(170deg, var(--band-a) 0%, var(--band-b) 56%, #24568a 100%);
 }
-.band::after{ /* filigrana a griglia: richiamo alla rete, quasi impercettibile */
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:linear-gradient(180deg, transparent 4%, #000 36%, transparent 96%);
-  mask-image:linear-gradient(180deg, transparent 4%, #000 36%, transparent 96%);
+.side-brand{display:flex; flex-direction:column; gap:10px; padding:2px 10px 0;}
+.side-brand svg{display:block; height:16px; width:auto;}
+.side-ctx{font-size:11px; color:rgba(255,255,255,.58); letter-spacing:.02em; line-height:1.55;}
+.side-nav{display:flex; flex-direction:column; gap:3px;}
+.side-nav button{
+  appearance:none; border:none; background:transparent; color:rgba(255,255,255,.70);
+  font:inherit; font-size:13px; font-weight:550; text-align:left; cursor:pointer;
+  display:flex; align-items:center; gap:11px; padding:9.5px 12px; border-radius:9px;
+  transition:background .15s ease, color .15s ease;
 }
-.mockbar{
-  position:relative; z-index:1;
-  background:rgba(5,18,34,.38); color:rgba(255,255,255,.82); text-align:center;
-  font-size:11px; letter-spacing:.07em; text-transform:uppercase;
-  padding:7px 16px; font-weight:600;
-  border-bottom:1px solid rgba(255,255,255,.08);
+.side-nav button svg{
+  width:16px; height:16px; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.85;
 }
-.bandwrap{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:26px 22px 0;}
-.brandrow{display:flex; align-items:center; gap:16px; justify-content:space-between; flex-wrap:wrap;}
-.brandmark{display:flex; align-items:center; gap:16px; min-width:0;}
-.brandmark svg{display:block; height:19px; width:auto; flex:none;}
-.brandmark .ctx{
-  font-size:12px; color:rgba(255,255,255,.62); letter-spacing:.02em;
-  border-left:1px solid rgba(255,255,255,.24); padding-left:16px;
+.side-nav button:hover{background:rgba(255,255,255,.07); color:#fff;}
+.side-nav button[aria-current="page"]{
+  background:rgba(255,255,255,.12); color:#fff; font-weight:650;
+  box-shadow:inset 3px 0 0 var(--cyan);
 }
-.actors{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+.side-foot{margin-top:auto; display:flex; flex-direction:column; gap:14px; padding:0 8px;}
+.side-actors{display:flex; flex-direction:column; gap:6px;}
 .actor{
-  display:flex; align-items:center; gap:8px; padding:6px 13px;
-  border:1px solid rgba(255,255,255,.16); border-radius:999px;
-  background:rgba(255,255,255,.08);
-  font-size:12px; color:rgba(255,255,255,.72);
+  display:flex; align-items:center; gap:8px; padding:5px 11px;
+  border:1px solid rgba(255,255,255,.14); border-radius:999px;
+  background:rgba(255,255,255,.07);
+  font-size:11.5px; color:rgba(255,255,255,.70);
 }
-.actor .dot{width:9px;height:9px;border-radius:50%;flex:none; box-shadow:0 0 0 3px rgba(255,255,255,.10);}
+.actor .dot{width:8px;height:8px;border-radius:50%;flex:none; box-shadow:0 0 0 3px rgba(255,255,255,.10);}
 .actor b{font-weight:650; color:#fff;}
-header.top{padding:38px 0 4px; max-width:840px;}
-.kicker{font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--cyan);}
-h1{
-  font-size:clamp(27px,3.4vw,38px); font-weight:700; margin:12px 0 14px;
-  letter-spacing:-.025em; line-height:1.1; color:#fff;
+.side-mock{
+  font-size:9.5px; color:rgba(255,255,255,.42); line-height:1.6;
+  letter-spacing:.06em; text-transform:uppercase;
 }
-.sub{color:rgba(255,255,255,.76); max-width:72ch; margin:0; font-size:15px; line-height:1.65;}
-.sub .num{color:#fff; font-weight:700;}
 
-/* ---- struttura pagina ---- */
-.wrap{
-  max-width:1240px; margin:-64px auto 0; padding:0 22px 64px;
-  display:flex; flex-direction:column; gap:18px;
-  position:relative; z-index:2;
+/* ---- area principale ---- */
+.main{min-width:0; display:flex; flex-direction:column;}
+.mockbar{
+  background:var(--band-a); color:rgba(255,255,255,.80); text-align:center;
+  font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
+  padding:6px 16px; font-weight:600;
 }
+.mainwrap{
+  width:100%; max-width:1480px; margin:0 auto; padding:16px 26px 56px;
+  display:flex; flex-direction:column; gap:16px;
+}
+.topbar{display:flex; justify-content:space-between; align-items:flex-end; gap:26px; padding:2px 2px 0;}
+.kicker{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--brand-2);}
+h1{
+  font-size:22px; font-weight:700; margin:5px 0 0;
+  letter-spacing:-.02em; line-height:1.15; color:var(--ink);
+}
+.sub{color:var(--ink-2); max-width:46ch; margin:0 0 2px; font-size:12.5px; line-height:1.55; text-align:right;}
+.sub .num{color:var(--ink); font-weight:700;}
+
+/* ---- viste (navigazione sidebar) ---- */
+.view{display:none;}
+.view.active{display:flex; flex-direction:column; gap:16px;}
+section{scroll-margin-top:96px;}
+
+/* ---- barra filtri sticky ---- */
+.filterbar{
+  position:sticky; top:0; z-index:30;
+  background:var(--surface); border:1px solid var(--hair); border-radius:14px;
+  padding:11px 18px; box-shadow:var(--shadow);
+}
+.filterbar .controls{gap:8px 24px; align-items:center;}
+.filterbar .ctl{flex-direction:row; align-items:center; gap:9px;}
+.filterbar .chip{padding:4.5px 11px; font-size:12px;}
+.filterbar .ctl .hint{max-width:none;}
 
 /* ---- card & sezioni ---- */
 .card{
@@ -125,7 +148,6 @@ h1{
   padding:22px 24px; box-shadow:var(--shadow);
 }
 section>.card{min-height:0;}
-#s-hero>.card{box-shadow:var(--shadow-lg);}
 .card h2{font-size:16px; font-weight:700; margin:0 0 4px; display:flex; align-items:center; gap:10px; letter-spacing:-.012em;}
 .card .desc{color:var(--ink-2); font-size:13px; margin:0 0 16px; max-width:100ch; line-height:1.55;}
 .placeholder{
@@ -134,12 +156,12 @@ section>.card{min-height:0;}
   display:flex; align-items:center; justify-content:center; text-align:center; padding:20px;
 }
 
-/* ---- [2] hero ---- */
-.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px;}
+/* ---- [2] hero: KPI a tessere autonome ---- */
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;}
 .kpi{
-  border:1px solid var(--hair); border-radius:12px; padding:14px 16px 13px;
+  border:1px solid var(--hair); border-radius:14px; padding:15px 17px 14px;
   background:linear-gradient(180deg,#ffffff,#fafcfe);
-  position:relative; overflow:hidden;
+  position:relative; overflow:hidden; box-shadow:var(--shadow);
 }
 .kpi::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--axis);}
 .kpis .kpi:nth-child(1)::before{background:var(--brand);}
@@ -198,7 +220,7 @@ section>.card{min-height:0;}
   background:linear-gradient(180deg,#f9fbfe 0%,#edf3fa 100%);
   position:relative; overflow:hidden;
 }
-.mapsvgbox svg{display:block; width:100%; height:auto; max-height:76vh;}
+.mapsvgbox svg{display:block; width:100%; height:auto; max-height:calc(100vh - 330px); min-height:440px;}
 .mapnote{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-3); font-size:12.5px;}
 .mappanel{
   display:flex; flex-direction:column; gap:16px;
@@ -246,11 +268,26 @@ section>.card{min-height:0;}
 .mk.sel{stroke:var(--ink); stroke-width:calc(2.2px*var(--zi,1));}
 
 /* ---- [5] classifica ⟷ drill-down ---- */
-.boardgrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,400px); gap:18px; align-items:stretch;}
+.boardgrid{display:block;}
 .boardgrid>div{min-width:0;}
-.tablewrap{overflow-x:auto; border:1px solid var(--hair); border-radius:12px;}
+.tablewrap{
+  border:1px solid var(--hair); border-radius:12px; overflow:hidden;   /* niente scroll interno: la classifica entra in larghezza e cresce in altezza sulla pagina */
+}
+table.skel thead th{box-shadow:0 1px 0 var(--grid);}
 .boardgrid .placeholder{min-height:220px;}
-table.skel{width:100%; border-collapse:collapse; font-size:12.4px;}
+table.skel{width:100%; border-collapse:collapse; font-size:12.4px; table-layout:fixed;}
+/* larghezze proporzionali → la classifica entra sempre in larghezza (10 colonne: # Progetto Tipo MW Prov Nodo Score Tier VC 90gg) */
+table.skel th:nth-child(1),table.skel td:nth-child(1){width:3.5%;}
+table.skel th:nth-child(2),table.skel td:nth-child(2){width:16%;}
+table.skel th:nth-child(3),table.skel td:nth-child(3){width:13%;}
+table.skel th:nth-child(4),table.skel td:nth-child(4){width:7%;}
+table.skel th:nth-child(5),table.skel td:nth-child(5){width:12%;}
+table.skel th:nth-child(6),table.skel td:nth-child(6){width:15.5%;}
+table.skel th:nth-child(7),table.skel td:nth-child(7){width:8%;}
+table.skel th:nth-child(8),table.skel td:nth-child(8){width:6%;}
+table.skel th:nth-child(9),table.skel td:nth-child(9){width:8%;}
+table.skel th:nth-child(10),table.skel td:nth-child(10){width:11%;}
+table.skel th,table.skel td{overflow:hidden; text-overflow:ellipsis;}
 table.skel th{
   text-align:left; font-size:10px; letter-spacing:.07em; text-transform:uppercase;
   color:var(--ink-3); font-weight:700; padding:9px 6px; border-bottom:1px solid var(--grid);
@@ -265,6 +302,17 @@ table.skel tbody tr{cursor:pointer; transition:background .1s;}
 table.skel tbody tr:hover{background:color-mix(in srgb, var(--brand) 5%, transparent);}
 table.skel tbody tr.sel{background:color-mix(in srgb, var(--brand) 10%, transparent);}
 table.skel tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--brand);}
+/* riga espansa: il dossier si apre inline SOTTO la riga selezionata (niente più pannello laterale) */
+table.skel tbody tr.exp{background:color-mix(in srgb, var(--brand) 12%, transparent);}
+table.skel tbody tr.exp td.nm b::after{content:" ▾"; color:var(--brand); font-weight:700;}
+table.skel tbody tr.drill-row{cursor:default;}
+table.skel tbody tr.drill-row:hover{background:none;}
+table.skel tbody tr.drill-row>td{
+  padding:0; white-space:normal; overflow:visible; text-overflow:clip;
+  background:var(--inset); box-shadow:inset 3px 0 0 var(--brand);
+}
+.drill-inner{padding:15px 17px;}
+.drill-inner .dossier{min-height:0;}
 table.skel th.sortable{cursor:pointer; user-select:none;}
 table.skel th.sortable:hover{color:var(--ink-2);}
 table.skel th.active{color:var(--brand);}
@@ -515,42 +563,39 @@ footer .expbody li{margin:3px 0;}
   box-shadow:0 6px 24px -6px rgba(9,26,45,.5);
 }
 
-/* ---- responsive ---- */
-@media (max-width:1235px){
-  .boardgrid{grid-template-columns:1fr;}   /* sotto ~1235px il dossier scende sotto la classifica: la tabella a 10 colonne non entra affiancata */
+/* ---- responsive (fallback minimo: target primario è il desktop) ---- */
+@media (max-width:1400px){
+  /* sotto questa soglia le due colonne stringerebbero troppo la classifica: impila tabella e dossier */
+  .boardgrid{grid-template-columns:1fr;}
+}
+@media (max-width:1150px){
+  .app{grid-template-columns:1fr;}
+  .side{position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; gap:14px; padding:14px 18px;}
+  .side-brand{flex:1 1 100%; flex-direction:row; align-items:center; gap:14px;}
+  .side-nav{flex-direction:row; flex-wrap:wrap;}
+  .side-foot{margin-top:0; flex-direction:row; align-items:center; flex:1 1 100%;}
+  .side-actors{flex-direction:row; flex-wrap:wrap;}
+  .side-mock{max-width:32ch;}
+  .topbar{flex-direction:column; align-items:flex-start; gap:8px;}
+  .sub{text-align:left;}
 }
 @media (max-width:960px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .mapgrid,.boardgrid,.fcwrap{grid-template-columns:1fr;}
+  .mapgrid,.fcwrap{grid-template-columns:1fr;}
   .fc-side{order:-1;}                 /* breakdown sopra la curva su schermi stretti */
-  .brandrow{align-items:flex-start;}
-  .actors{justify-content:flex-start;}
-  header.top{padding-top:28px;}
-}
-@media (max-width:520px){
-  .band{padding-bottom:78px;}
-  .bandwrap{padding:20px 14px 0;}
-  .wrap{padding:0 14px 48px; margin-top:-52px;}
-  .card{padding:16px 15px;}
-  .kpis{grid-template-columns:1fr;}
-  .controls{gap:14px;}
-  h1{font-size:24px;}
-  .brandmark .ctx{border-left:none; padding-left:0;}
-  .doss-siting{grid-template-columns:1fr;}
-  .fc-leg{gap:12px;}
+  .mapsvgbox svg{max-height:none; min-height:0;}
 }
 
 </style>
 </head>
-<body>
+<body data-view="panoramica">
 
-<!-- ============ [1] BANDA BRAND + HEADER ============ -->
-<div class="band">
-  <div class="mockbar">Demo dimostrativa InfraCore — campione progetti sintetico dichiarato · distribuzione coda reale (Terna Econnextion, 31/5/2026) · non è un prodotto Terna</div>
-  <div class="bandwrap">
-    <div class="brandrow">
-      <div class="brandmark">
-        <svg role="img" aria-label="InfraCorp" width="187" height="22" viewBox="0 0 187 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<div class="app">
+
+<!-- ============ [1] SIDEBAR — brand + navigazione viste ============ -->
+<aside class="side">
+  <div class="side-brand">
+    <svg role="img" aria-label="InfraCorp" width="187" height="22" viewBox="0 0 187 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_35_731)">
 <path d="M-0.228516 21.4213V0.988251H3.69797V21.4213H-0.228516Z" fill="#39C6F3"/>
 <path d="M12.4316 21.4213V0.988251H15.291L23.8278 12.092L25.4025 14.3233H25.5268L25.4336 9.7085V0.988251H29.3445V21.4213H26.4851L18.0054 10.1653L16.3892 7.91825H16.2804L16.3478 12.6328V21.4213H12.4368H12.4316Z" fill="white"/>
@@ -576,43 +621,52 @@ footer .expbody li{margin:3px 0;}
 </clipPath>
 </defs>
 </svg>
-        <span class="ctx">Proposta di collaborazione per Terna — caso 5 · data center</span>
-      </div>
-      <div class="actors">
-        <div class="actor"><span class="dot" style="background:#7db8f0"></span><div><b>Terna</b> <span>gestore RTN</span></div></div>
-        <div class="actor"><span class="dot" style="background:#52dfa2"></span><div><b>Operatori DC</b> <span>richiedenti</span></div></div>
-        <div class="actor"><span class="dot" style="background:#39c6f3"></span><div><b>InfraCore</b> <span>verifica terza</span></div></div>
-      </div>
-    </div>
-    <header class="top">
-      <div class="kicker">Coda virtuale · snapshot Econnextion 31/5/2026</div>
-      <h1>Coda virtuale data center: dal nominale al reale</h1>
-      <p class="sub">La coda di connessione alla RTN vale <span class="num" id="h-gw">—</span> GW nominali. Quanti diventeranno Watt reali? Classifica per prontezza documentale, geografia delle richieste, prossimità a rete e fibra.</p>
-    </header>
+    <span class="side-ctx">Coda virtuale data center<br>caso 5 · proposta per Terna</span>
   </div>
-</div>
 
-<div class="wrap">
+  <nav class="side-nav" id="side-nav" aria-label="Sezioni della dashboard">
+    <button type="button" data-view="panoramica" aria-current="page">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.6" y="1.6" width="5.3" height="5.3" rx="1.4"/><rect x="9.1" y="1.6" width="5.3" height="5.3" rx="1.4"/><rect x="1.6" y="9.1" width="5.3" height="5.3" rx="1.4"/><rect x="9.1" y="9.1" width="5.3" height="5.3" rx="1.4"/></svg>
+      Panoramica</button>
+    <button type="button" data-view="richieste" aria-current="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.4h12M2 8h12M2 12.6h8.4"/></svg>
+      Richieste e dossier</button>
+    <button type="button" data-view="verificore" aria-current="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 13.4 3.6v4c0 3.4-2.3 5.6-5.4 6.8-3.1-1.2-5.4-3.4-5.4-6.8v-4Z"/><path d="M5.6 7.9 7.4 9.7l3-3.3"/></svg>
+      VerifiCore</button>
+    <button type="button" data-view="execore" aria-current="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 12.6 6 8.2l2.6 2.4 5.6-6.2"/><path d="M10.4 4.4H14.2v3.8"/></svg>
+      ExeCore · forecast</button>
+    <button type="button" data-view="note" aria-current="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.3v3.5M8 4.9v.3"/></svg>
+      Note e fonti</button>
+  </nav>
 
-<!-- ============ [2] HERO ============ -->
-<section id="s-hero">
-  <div class="card">
-    <h2>La trasformazione: coda nominale → realizzo atteso</h2>
-    <p class="desc">Terna stessa ha definito la coda «irrealistica» (mar 2026, a 82,6 GW). L'app non contraddice Terna: quantifica ciò che Terna già dice. Scenario e filtri ricalcolano hero, mappa e classifica in modo sincrono.</p>
-    <div class="kpis">
-      <div class="kpi"><div class="label">Coda nominale</div><div class="v" id="k-nom">—</div><div class="note" id="k-nom-n">—</div></div>
-      <div class="kpi"><div class="label">Realizzo atteso al 2035</div><div class="v" id="k-att">—</div><div class="note" id="k-att-n">—</div></div>
-      <div class="kpi"><div class="label" id="k-chk-lab">Checkpoint 2030 · scenario centrale</div><div class="v" id="k-chk">—</div><div class="note">stima Terna: 1,5–2 GW — auto-validazione del modello</div></div>
-      <div class="kpi"><div class="label">Concentrazione Nord-Ovest</div><div class="v" id="k-nw">—</div><div class="note" id="k-nw-n">—</div></div>
+  <div class="side-foot">
+    <div class="side-actors">
+      <div class="actor"><span class="dot" style="background:#7db8f0"></span><div><b>Terna</b> <span>gestore RTN</span></div></div>
+      <div class="actor"><span class="dot" style="background:#52dfa2"></span><div><b>Operatori DC</b> <span>richiedenti</span></div></div>
+      <div class="actor"><span class="dot" style="background:#39c6f3"></span><div><b>InfraCore</b> <span>verifica terza</span></div></div>
     </div>
-    <div class="herobar" id="herobar" aria-hidden="false"></div>
+    <div class="side-mock">Versione dimostrativa — campione sintetico · non è un prodotto Terna</div>
   </div>
-</section>
+</aside>
 
-<!-- ============ [3] CONTROLLI / FILTRI ============ -->
-<section id="s-filtri">
-  <div class="card">
-    <h2>Scenario e filtri</h2>
+<!-- ============ [2] AREA PRINCIPALE ============ -->
+<main class="main">
+<div class="mockbar">Versione dimostrativa InfraCore — campione di progetti sintetico e dichiarato · distribuzione reale della coda (Terna Econnextion, 31/5/2026) · non è un prodotto Terna</div>
+<div class="mainwrap">
+
+<header class="topbar">
+  <div class="tb-l">
+    <div class="kicker">Coda virtuale · snapshot Econnextion 31/5/2026</div>
+    <h1>Coda virtuale data center: dal nominale al reale</h1>
+  </div>
+  <p class="sub">La coda di connessione alla RTN vale <span class="num" id="h-gw">—</span> GW nominali. Quanti diventeranno Watt reali?</p>
+</header>
+
+<!-- ============ [3] BARRA FILTRI (sticky, condivisa da tutte le viste) ============ -->
+<section id="s-filtri" class="filterbar">
     <div class="controls">
       <div class="ctl"><span class="label">Scenario</span>
         <div class="chips" data-filter="scenario">
@@ -636,16 +690,35 @@ footer .expbody li{margin:3px 0;}
       <div class="ctl"><span class="label">VerifiCore</span>
         <div class="chips" data-filter="vc"><button class="chip" aria-pressed="true" data-val="">Tutti</button><button class="chip" data-val="R1"><i class="tdot" style="background:var(--vc-r1)"></i>R1</button><button class="chip" data-val="R2"><i class="tdot" style="background:var(--vc-r2)"></i>R2</button><button class="chip" data-val="R3"><i class="tdot" style="background:var(--vc-r3)"></i>R3</button><button class="chip" data-val="R4"><i class="tdot" style="background:var(--vc-r4)"></i>R4</button><button class="chip" data-val="R5"><i class="tdot" style="background:var(--vc-r5)"></i>R5</button></div>
       </div>
-      <div class="ctl"><span class="hint" id="filtri-hint">Taglia, tipo operatore e rating VerifiCore filtrano il campione; l'aggregato provinciale entra su area e tier.</span></div>
+      <div class="ctl"><span class="hint" id="filtri-hint">Taglia, tipo e rating VerifiCore filtrano il campione; l'aggregato provinciale risponde solo ad area e tier.</span></div>
     </div>
+</section>
+
+<!-- ============ [4] VISTA PANORAMICA ============ -->
+<div class="view active" id="v-panoramica">
+
+<section id="s-hero">
+  <div class="kpis">
+    <div class="kpi"><div class="label">Coda nominale</div><div class="v" id="k-nom">—</div><div class="note" id="k-nom-n">—</div></div>
+    <div class="kpi"><div class="label">Realizzo atteso al 2035</div><div class="v" id="k-att">—</div><div class="note" id="k-att-n">—</div></div>
+    <div class="kpi"><div class="label" id="k-chk-lab">Checkpoint 2030 · scenario centrale</div><div class="v" id="k-chk">—</div><div class="note">stima Terna: 1,5–2 GW — auto-validazione del modello</div></div>
+    <div class="kpi"><div class="label">Concentrazione Nord-Ovest</div><div class="v" id="k-nw">—</div><div class="note" id="k-nw-n">—</div></div>
   </div>
 </section>
 
-<!-- ============ [4] MAPPA ============ -->
+<section id="s-trasf">
+  <div class="card">
+    <h2>La trasformazione: coda nominale → realizzo atteso</h2>
+    <p class="desc">È stata Terna stessa a definire la coda «irrealistica» (marzo 2026, a 82,6 GW). L'applicazione non contraddice Terna: quantifica ciò che Terna già afferma. Scenario e filtri aggiornano tutte le viste in tempo reale.</p>
+    <div class="herobar" id="herobar" aria-hidden="false"></div>
+  </div>
+</section>
+
+<!-- ============ [4-bis] MAPPA ============ -->
 <section id="s-mappa">
   <div class="card maparea">
-    <h2>Dove incide la coda: mappa d'Italia</h2>
-    <p class="desc">Confini ISTAT, rete AT 380/220 kV e distribuzione provinciale delle richieste su dati reali embedded; dorsali fibra schematiche (proxy OPGW dichiarato).</p>
+    <h2>Dove si concentra la coda: mappa d'Italia</h2>
+    <p class="desc">Confini ISTAT, rete AT 380/220 kV e distribuzione provinciale delle richieste, tutti su dati reali integrati; le dorsali in fibra sono schematiche (proxy OPGW dichiarato).</p>
     <div class="mapgrid">
       <div class="mapsvgbox">
         <svg viewBox="0 0 760 900" role="img" aria-label="Mappa d'Italia — placeholder"></svg>
@@ -674,7 +747,7 @@ footer .expbody li{margin:3px 0;}
           </div>
         </div>
         <div>
-          <div class="label" style="margin-bottom:6px">Densità (heat)</div>
+          <div class="label" style="margin-bottom:6px">Densità (mappa di calore)</div>
           <div class="chips" id="map-heatmode">
             <button class="chip" data-hval="nominale" aria-pressed="true">Nominale</button>
             <button class="chip" data-hval="atteso" aria-pressed="false">Attesa (Σ MW·p)</button>
@@ -689,7 +762,7 @@ footer .expbody li{margin:3px 0;}
             <button class="chip" data-val="C"><i class="tdot" style="background:var(--tier-c)"></i>C</button>
             <button class="chip" data-val="D"><i class="tdot" style="background:var(--tier-d)"></i>D</button>
           </div>
-          <div class="maphint" style="margin-top:8px">Con un tier attivo la mappa mostra solo i progetti di quel tier (filtro sincronizzato con la sezione Filtri).</div>
+          <div class="maphint" style="margin-top:8px">Selezionando un tier, la mappa mostra solo i progetti di quel tier (filtro collegato alla sezione Filtri).</div>
         </div>
         <div class="legend">
           <div class="label" style="margin-bottom:-2px">Legenda</div>
@@ -712,32 +785,40 @@ footer .expbody li{margin:3px 0;}
   </div>
 </section>
 
-<!-- ============ [5] CLASSIFICA ⟷ DRILL-DOWN ============ -->
+</div><!-- /v-panoramica -->
+
+<!-- ============ [5] VISTA RICHIESTE — CLASSIFICA ⟷ DRILL-DOWN ============ -->
+<div class="view" id="v-richieste">
 <section id="s-board">
   <div class="card">
     <h2>Classifica per prontezza e dossier di progetto</h2>
-    <p class="desc">Leaderboard ordinabile del campione (~50 progetti sintetici) e drill-down con doppia vista: <b>fiduciario</b> (checklist documentale per pilastro) vs <b>Terna</b> (solo tier, score e aggregati) — la risposta visiva alla terzietà.</p>
+    <p class="desc">Classifica ordinabile del campione (~50 progetti sintetici) e scheda di dettaglio con doppia vista: <b>fiduciario</b> (checklist documentale per pilastro) e <b>Terna</b> (solo tier, score e aggregati) — la traduzione visiva della terzietà.</p>
     <div class="boardgrid">
-      <div id="board-left"><div class="placeholder">Leaderboard — fase F5</div></div>
-      <div id="board-right"><div class="placeholder" style="min-height:186px">Drill-down progetto — fase F5</div></div>
+      <div id="board-left"><div class="placeholder">Classifica — fase F5</div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ [5-bis] VERIFICORE (8.1) ============ -->
+</div><!-- /v-richieste -->
+
+<!-- ============ [5-bis] VISTA VERIFICORE (8.1) ============ -->
+<div class="view" id="v-verificore">
 <section id="s-verificore">
   <div class="card">
     <h2>VerifiCore — verifica indipendente di bancabilità</h2>
-    <p class="desc">Due ranking indipendenti per ogni richiesta del campione: il <b>tier documentale</b> dice a che punto è l'iter, il <b>VerifiCore Rating R1–R5</b> dice quanto è probabile che il progetto venga davvero realizzato. La divergenza tra i due individua i «fantasma documentati» — e le gemme nascoste.</p>
+    <p class="desc">Due classifiche indipendenti per ogni richiesta del campione: il <b>tier documentale</b> indica a che punto è l'iter, il <b>VerifiCore Rating R1–R5</b> indica quanto è probabile che il progetto venga davvero realizzato. La divergenza tra i due fa emergere i progetti «documentati ma improbabili» — e le gemme nascoste.</p>
     <div id="vc-box"></div>
     <div class="vc-foot">
-      <p>La coda contiene richieste in larga parte speculative, ma Terna — gestore regolato e imparziale — <b>non può fare due diligence di merito</b> sui proponenti: esula dal mandato e la esporrebbe sul conflitto d'interesse. Un terzo indipendente sì: VerifiCore costruisce il rating da bancabilità, committente finale, track record dello sponsor, capitale impegnato e intelligence di settore, e certifica a Terna solo i prodotti finali (rating e probabilità), mai il merito istruttorio.</p>
-      <p>Il rating puntuale è disponibile sul campione analizzato da VerifiCore (una richiesta alla volta); il resto della coda è stimato per tier. Lo stesso motore si applica a rinnovabili e accumuli — qui è mostrato sui data center. <i>Dati sintetici a scopo dimostrativo.</i></p>
+      <p>La coda contiene richieste in larga parte speculative, ma Terna — gestore regolato e imparziale — <b>non può svolgere una due diligence di merito</b> sui proponenti: esulerebbe dal suo mandato e la esporrebbe a un conflitto d'interesse. Un terzo indipendente sì: VerifiCore costruisce il rating a partire da bancabilità, committente finale, track record dello sponsor, capitale impegnato e intelligence di settore, e certifica a Terna solo i risultati finali (rating e probabilità), mai il merito dell'istruttoria.</p>
+      <p>Il rating puntuale è disponibile per il campione analizzato da VerifiCore (una richiesta alla volta); il resto della coda è stimato per tier. Lo stesso motore vale anche per rinnovabili e accumuli — qui è applicato ai data center. <i>Dati sintetici a scopo dimostrativo.</i></p>
     </div>
   </div>
 </section>
 
-<!-- ============ [6] EXECORE ============ -->
+</div><!-- /v-verificore -->
+
+<!-- ============ [6] VISTA EXECORE ============ -->
+<div class="view" id="v-execore">
 <section id="s-execore">
   <div class="card">
     <h2>ExeCore — la domanda reale nel tempo</h2>
@@ -748,33 +829,40 @@ footer .expbody li{margin:3px 0;}
         <button class="chip" data-eval="vc" aria-pressed="false">Tier × VerifiCore</button>
       </div>
     </div>
-    <p class="desc">Curva del realizzo cumulato atteso 2026–2035 con banda di incertezza e checkpoint 2030 ≈ stima Terna (1,5–2 GW); breakdown per area.</p>
+    <p class="desc">Curva del realizzo cumulato atteso 2026–2035, con banda di incertezza e checkpoint 2030 ≈ stima Terna (1,5–2 GW); ripartizione per area.</p>
     <div class="fcbox" id="fc-box"></div>
     <div id="rz-box"></div>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
+</div><!-- /v-execore -->
+
+<!-- ============ [7] VISTA NOTE E FONTI ============ -->
+<div class="view" id="v-note">
 <footer class="card foot">
   <p class="attr">Confini: ISTAT/openpolis (CC-BY) · Rete elettrica: © OpenStreetMap contributors (ODbL) · Richieste di connessione: Terna Econnextion, dati indicativi (snapshot 31/5/2026) · Dorsali fibra: ricostruzione schematica su corridoi infrastrutturali documentati</p>
-  <details>
+  <details open>
     <summary>Note metodologiche, rischi e diagnostica dati</summary>
     <div class="expbody">
-      <p><b>Cosa è reale e cosa è modello.</b> Serie storica e totale della coda (89,73 GW / 509 pratiche al 31/5/2026), breakdown provinciale, 12 progetti «ready to build» / 1,33 GW, confini regionali e geometria della rete AT sono dati pubblici. I ~50 progetti nominativi, le checklist, i pesi del ranking (20/25/35/20), le probabilità per tier×scenario e la curva di materializzazione sono <b>assunzioni di modello calibrate</b> su dati osservabili (quota RTB ≈ 2,4%, stima Terna 1,5–2 GW al 2030, benchmark LBNL), non stime Terna. Le probabilità non compaiono mai sul singolo progetto.</p>
+      <p><b>Cosa è reale e cosa è modello.</b> Sono dati pubblici la serie storica e il totale della coda (89,73 GW / 509 pratiche al 31/5/2026), la ripartizione provinciale, i 12 progetti «ready to build» / 1,33 GW, i confini regionali e la geometria della rete AT. Sono invece <b>assunzioni di modello, calibrate</b> su dati osservabili (quota RTB ≈ 2,4%, stima Terna 1,5–2 GW al 2030, benchmark LBNL) e non stime di Terna, i ~50 progetti nominativi, le checklist, i pesi della classifica (20/25/35/20), le probabilità per tier×scenario e la curva di materializzazione. Le probabilità non compaiono mai sul singolo progetto.</p>
       <ul>
-        <li><b>Terzietà.</b> Il presidio proposto per il conflitto d'interesse è un terzo fiduciario con separazione certificata («muraglia cinese»): Terna vede solo tier, score e aggregati (doppia vista nel dossier).</li>
-        <li><b>Fibra.</b> Le dorsali sono una ricostruzione schematica: la rete AT è essa stessa dorsale OPGW — l'argomento valorizza un asset Terna, non entra nel business connectivity di Terna Energy Solutions.</li>
-        <li><b>VerifiCore.</b> Rating R1–R5, committenti (per categoria), sponsor, dati finanziari e segnali di intelligence sono sintetici e dimostrativi, generati a build-time con regole dichiarate (formula a 5 fattori pesati, calibrazione sul totale di sistema). Il contratto dati per richiesta è l'interfaccia del motore reale: lo swap fake→reale è una sostituzione del file dati, la UI non cambia.</li>
-        <li><b>Non è un twin.</b> Gli overlay sono geometrie statiche pubbliche (OSM, ISTAT): nessun modello simulativo della rete Terna.</li>
-        <li><b>90 giorni.</b> Formula prudenziale: «90 giorni per depositare l'istanza, pena revoca della richiesta di connessione» (DL 21/2026 conv. L. 49/2026, art. 8).</li>
+        <li><b>Terzietà.</b> Il presidio proposto contro il conflitto d'interesse è un terzo fiduciario con separazione certificata («muraglia cinese»): Terna vede solo tier, score e aggregati (doppia vista nel dossier).</li>
+        <li><b>Fibra.</b> Le dorsali sono una ricostruzione schematica: la rete AT è essa stessa una dorsale OPGW — l'argomento valorizza un asset di Terna, senza entrare nel business della connettività di Terna Energy Solutions.</li>
+        <li><b>VerifiCore.</b> Rating R1–R5, committenti (per categoria), sponsor, dati finanziari e segnali di intelligence sono sintetici e dimostrativi, generati in fase di build con regole dichiarate (formula a 5 fattori pesati, calibrata sul totale di sistema). Il contratto dati per singola richiesta è l'interfaccia del motore reale: passare dai dati fittizi a quelli reali richiede solo di sostituire il file dati, senza toccare l'interfaccia.</li>
+        <li><b>Non è un digital twin.</b> Gli overlay sono geometrie statiche pubbliche (OSM, ISTAT): nessun modello simulativo della rete Terna.</li>
+        <li><b>90 giorni.</b> Formulazione prudenziale: «90 giorni per depositare l'istanza, pena la revoca della richiesta di connessione» (DL 21/2026 conv. L. 49/2026, art. 8).</li>
       </ul>
-      <div class="label" style="margin-bottom:4px">Diagnostica dati embedded</div>
+      <div class="label" style="margin-bottom:4px">Diagnostica dei dati integrati</div>
       <ul class="diag" id="diag"><li>parsing…</li></ul>
     </div>
   </details>
 </footer>
+</div><!-- /v-note -->
 
-</div><!-- /wrap -->
+</div><!-- /mainwrap -->
+</main>
+
+</div><!-- /app -->
 
 <div id="tip" role="tooltip"></div>
 
@@ -796,6 +884,18 @@ const DATA = Object.fromEntries(['regions','prov','grid','stations','dcprov','pr
   .map(k => [k, JSON.parse(document.getElementById('d-' + k).textContent)]));
 
 const fmt = (n, d = 2) => n.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ============ NAVIGAZIONE VISTE (sidebar) ============ */
+/* Le sezioni restano tutte nel DOM (i render sono viewBox-based, aggiornano
+   anche da nascoste); la sidebar mostra una vista alla volta. */
+function showView(v) {
+  document.body.dataset.view = v;
+  document.querySelectorAll('#side-nav [data-view]').forEach(b =>
+    b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
+  document.querySelectorAll('.main .view').forEach(el =>
+    el.classList.toggle('active', el.id === 'v-' + v));
+  window.scrollTo(0, 0);
+}
 
 /* ============ MODEL ============ */
 /* F4 — funzioni PURE: score→tier→p, scenari, countdown 90gg, forecast.
@@ -1173,7 +1273,7 @@ const MapView = (() => {
       const el = e.target.closest('[data-id]');
       if (!el) return;
       update({ selectedId: el.getAttribute('data-id') });
-      document.getElementById('s-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showView('richieste');   // il dossier vive nella vista Richieste
     });
     svg.addEventListener('pointermove', e => {
       if (panPt) {
@@ -1343,7 +1443,7 @@ const Hero = (() => {
         + `<div class="li"><span class="k dec" style="background:var(--c-dec)"></span> Decaduti <b>${gw(decMw)} GW</b></div>`
       + `</div>`
       + `<div class="hb-method">Realizzo = Σ MW × probabilità di tier (scenario ${NOME_SCEN[scen]}), su curva di materializzazione 2026–2035; le probabilità non compaiono mai sul singolo progetto.`
-        + (d.bucketOn ? '' : ' · vista campione: l’aggregato provinciale non ha risoluzione per taglia/tipo.')
+        + (d.bucketOn ? '' : ' · vista campione: l’aggregato provinciale non distingue per taglia/tipo.')
       + `</div>`;
   }
   return { render };
@@ -1371,7 +1471,7 @@ const Board = (() => {
     PPA: 'Power Purchase Agreement — contratto di acquisto della capacità (off-take).',
     EPC: 'Engineering, Procurement & Construction — contratto di costruzione.',
     LOI: 'Letter of Intent — manifestazione d’interesse di un tenant.',
-    tier: 'Classe di prontezza A–D derivata dallo score documentale (A = ready-to-build, replica «STMD/Contratti» reale).',
+    tier: 'Classe di prontezza A–D derivata dallo score documentale (A = ready-to-build, corrisponde alla fascia «STMD/Contratti» reale).',
     score: 'Punteggio 0–100 pesato sui 4 pilastri (connessione 20 · autorizzazioni 25 · progetto 35 · off-take 20); i moltiplicatori sono ×1 Verificato, ×0,5 In corso, ×0 Mancante.',
     gg90: '90 giorni per depositare l’istanza dopo l’accettazione della connessione, pena revoca della richiesta (DL 21/2026 conv. L. 49/2026, art. 8).',
     fid: 'Terzo fiduciario con separazione certificata: custodisce i documenti e calcola lo score; Terna vede solo tier, score e aggregati.',
@@ -1437,7 +1537,7 @@ const Board = (() => {
   // countdown → cella leaderboard e banner dossier (fonte: Model.countdown)
   function cdCell(p) {
     const c = Model.countdown(p);
-    if (c.decaduto) return { txt: 'Decaduto', cls: 'cd-dec', title: 'Oltre 90 gg senza istanza depositata → richiesta di connessione revocata; i MW tornano capacità del nodo.' };
+    if (c.decaduto) return { txt: 'Decaduto', cls: 'cd-dec', title: 'Oltre 90 gg senza istanza depositata → richiesta di connessione revocata; i MW tornano disponibili come capacità del nodo.' };
     if (c.superato) return { txt: 'superato ✓', cls: 'cd-ok', title: 'Istanza già depositata (' + c.giorni + ' gg dall’accettazione): termine dei 90 gg superato.' };
     return { txt: c.restanti + ' gg', cls: c.restanti <= 15 ? 'cd-warn' : 'cd-pend', title: c.restanti + ' giorni residui per depositare l’istanza (' + c.giorni + ' gg dall’accettazione).' };
   }
@@ -1456,38 +1556,44 @@ const Board = (() => {
       return a.nome < b.nome ? -1 : 1;
     });
   }
-  // progetto mostrato nel dossier: selezione se ancora nel perimetro filtrato, altrimenti la testa di classifica
-  function currentId(d) {
-    if (State.selectedId && d.camp.some(p => p.id === State.selectedId)) return State.selectedId;
-    const s = sortedCamp(d);
-    return s.length ? s[0].id : null;
+  // progetto la cui riga è espansa inline: solo se esplicitamente selezionato e ancora nel perimetro filtrato.
+  // Nessun auto-espandi della testa di classifica: la lista resta piatta finché non si clicca una riga.
+  function expandedId(d) {
+    return (State.selectedId && d.camp.some(p => p.id === State.selectedId)) ? State.selectedId : null;
   }
+  let lastExpanded = null;   // per scrollare la riga in vista solo quando cambia la selezione
 
   function renderTable(d) {
     const box = document.getElementById('board-left');
-    if (!d.camp.length) { box.innerHTML = '<div class="placeholder">Nessun progetto del campione corrisponde ai filtri correnti.</div>'; return; }
+    if (!d.camp.length) { box.innerHTML = '<div class="placeholder">Nessun progetto del campione corrisponde ai filtri correnti.</div>'; lastExpanded = null; return; }
     computeDivergenza(d.camp);
-    const rows = sortedCamp(d), curId = currentId(d);
+    const rows = sortedCamp(d), curId = expandedId(d), ncols = COLS.length + 1;
     const ind = k => sort.key === k ? '<span class="ind">' + (sort.dir < 0 ? '▼' : '▲') + '</span>' : '';
     const ths = '<th>#</th>' + COLS.map(c =>
       '<th class="sortable' + (sort.key === c.key ? ' active' : '') + '" data-sort="' + c.key + '">' + c.lab + ind(c.key) + '</th>').join('');
-    const body = rows.map((p, i) =>
-      '<tr data-id="' + p.id + '"' + (p.id === curId ? ' class="sel"' : '') + '>'
-      + '<td class="rk">' + (i + 1) + '</td>' + COLS.map(c => c.cell(p)).join('') + '</tr>').join('');
+    const body = rows.map((p, i) => {
+      const tr = '<tr data-id="' + p.id + '"' + (p.id === curId ? ' class="sel exp"' : '') + '>'
+        + '<td class="rk">' + (i + 1) + '</td>' + COLS.map(c => c.cell(p)).join('') + '</tr>';
+      // la riga espansa porta con sé una riga di dettaglio (colspan pieno) col dossier a doppia vista
+      return p.id === curId
+        ? tr + '<tr class="drill-row"><td colspan="' + ncols + '"><div class="drill-inner">' + drillHTML(d, p) + '</div></td></tr>'
+        : tr;
+    }).join('');
     box.innerHTML = '<div class="tablewrap"><table class="skel"><thead><tr>' + ths + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    // porta la riga espansa in vista solo quando la selezione cambia (es. click da mappa/scatter), non a ogni ricalcolo
+    if (curId && curId !== lastExpanded) {
+      const sel = box.querySelector('tr.exp');
+      if (sel) sel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    lastExpanded = curId;
   }
 
-  // pannello destro: doppia vista fiduciario ⟷ Terna
-  function renderDrill(d) {
-    const box = document.getElementById('board-right');
-    const id = currentId(d), pr = id && d.camp.find(p => p.id === id);
+  // dossier a doppia vista fiduciario ⟷ Terna reso INLINE nella riga espansa: ritorna l'HTML per un progetto dato
+  function drillHTML(d, pr) {
     const sw = '<div class="vistaswitch">'
       + '<button class="chip" data-vista="fiduciario" aria-pressed="' + (State.vista === 'fiduciario') + '">Vista fiduciario</button>'
       + '<button class="chip" data-vista="terna" aria-pressed="' + (State.vista === 'terna') + '">Vista Terna</button>'
       + '</div>';
-    if (!pr) { box.innerHTML = sw + '<div class="dossier"><div class="doss-empty">Nessun progetto in perimetro.<br>Modifica i filtri o seleziona un marker sulla mappa.</div></div>'; return; }
-
-    const auto = pr.id !== State.selectedId;   // dossier in modalità "testa di classifica" (nessuna selezione esplicita)
     const c = Model.countdown(pr);
     const cdCls = c.decaduto ? 'dec' : c.superato ? 'ok' : (c.restanti <= 15 ? 'warn' : '');
     const cdMain = c.decaduto ? 'Decaduto — oltre 90 gg' : c.superato ? 'Termine 90 gg: superato ✓' : c.restanti + ' gg residui sui 90';
@@ -1534,14 +1640,14 @@ const Board = (() => {
         ['Score documentale', pr.score + ' / 100'],
         [glab('verificore', 'VerifiCore Rating'), v ? vcPill(pr, true) : '—'],
         ['p di realizzo (' + d.scen + ')', v ? pPct + '%' : '—'],
-        ['Posizione nel ranking VC', v ? '#' + rankVc + ' di ' + d.camp.length + ' (campione)' : '—'],
+        ['Posizione in classifica VC', v ? '#' + rankVc + ' di ' + d.camp.length + ' (campione)' : '—'],
         ['Potenza richiesta', pr.mw + ' MW'],
         ['Posizione nel tier ' + t, '#' + rankInTier + ' di ' + inTier.length + ' (campione)'],
         ['Tier ' + t + ' — aggregato', fmt(agg / 1000) + ' GW · ' + aggN + ' pratiche'],
         ['Area di rete', ({ NO: 'Nord-Ovest', NE: 'Nord-Est', C: 'Centro', S: 'Sud e Isole' })[Model.AREA_OF[pr.reg]] || pr.reg]
       ];
       body = '<div class="tview">' + rows.map(r => '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>').join('') + '</div>'
-        + '<div class="wall">' + glab('fid', 'Vista Terna') + ': il dettaglio istruttorio <b>non è visibile</b> a Terna. Il ' + glab('fid', 'terzo fiduciario') + ' certifica solo ' + glab('tier', 'tier') + ', ' + glab('score', 'score') + ', ' + glab('verificore', 'rating VerifiCore') + ' e p aggregata — il merito istruttorio (documenti, controparti, intelligence) resta presso il terzo fiduciario: presidio di terzietà sul conflitto d’interesse.</div>';
+        + '<div class="wall">' + glab('fid', 'Vista Terna') + ': il dettaglio istruttorio <b>non è visibile</b> a Terna. Il ' + glab('fid', 'terzo fiduciario') + ' certifica solo ' + glab('tier', 'tier') + ', ' + glab('score', 'score') + ', ' + glab('verificore', 'rating VerifiCore') + ' e p aggregata — il merito istruttorio (documenti, controparti, intelligence) resta presso il terzo fiduciario: presidio di terzietà contro il conflitto d’interesse.</div>';
     } else {
       // VISTA FIDUCIARIO — checklist documentale per pilastro; ordine per fase → monotonia visibile a colpo d’occhio
       const vcBlock = !v ? '' : (() => {
@@ -1560,7 +1666,7 @@ const Board = (() => {
           + '<div class="vc-drv">' + bars + '</div>'
           + '<div class="vc-rows">' + rows + '</div>'
           + '<div class="vc-intel"><div class="h">Segnali di intelligence</div>' + feed + '</div>'
-          + '<div class="vc-badge"><span class="dot"></span> VerifiCore AI · ultimo scan 10/7/2026 · demo su dati sintetici</div>'
+          + '<div class="vc-badge"><span class="dot"></span> VerifiCore AI · ultima scansione 10/7/2026 · demo su dati sintetici</div>'
           + '</div>';
       })();
       body = vcBlock + PIL.map(pil => {
@@ -1576,13 +1682,12 @@ const Board = (() => {
       }).join('');
     }
 
-    box.innerHTML = sw + '<div class="dossier">' + head + cd + siting + body
-      + (auto ? '<div class="wall">Progetto in testa alla classifica corrente. Clicca una riga o un marker per cambiarlo.</div>' : '') + '</div>';
+    return sw + '<div class="dossier">' + head + cd + siting + body + '</div>';
   }
   // progetti del tier t nel perimetro, ordinati per score desc (per la posizione nel tier — vista Terna)
   const sortedByScore = (d, t) => d.camp.filter(p => p.tier === t).sort((a, b) => b.score - a.score || (a.nome < b.nome ? -1 : 1));
 
-  function render(d) { lastD = d; renderTable(d); renderDrill(d); }
+  function render(d) { lastD = d; renderTable(d); }
 
   // listener delegati su #s-board (stabile attraverso i re-render di innerHTML) — collegati una volta a init
   function init() {
@@ -1593,7 +1698,7 @@ const Board = (() => {
       const vb = e.target.closest('.vistaswitch [data-vista]');
       if (vb) { update({ vista: vb.dataset.vista }); return; }
       const tr = e.target.closest('tr[data-id]');
-      if (tr) update({ selectedId: tr.dataset.id });
+      if (tr) { const id = tr.dataset.id; update({ selectedId: State.selectedId === id ? null : id }); }   // toggle: riclick chiude
     });
     root.addEventListener('pointermove', e => {
       const g = e.target.closest('.gl[data-gl]');
@@ -1637,7 +1742,7 @@ const VCView = (() => {
     const quads = `<line class="vcs-quad" x1="${xf(QX).toFixed(1)}" y1="${mT}" x2="${xf(QX).toFixed(1)}" y2="${mT + plotH}"/>`
       + `<line class="vcs-quad" x1="${mL}" y1="${yf(QY).toFixed(1)}" x2="${W - mR}" y2="${yf(QY).toFixed(1)}"/>`
       + `<text class="vcs-qlab" x="${W - mR - 6}" y="${mT + 14}" text-anchor="end">Solidi e pronti</text>`
-      + `<text class="vcs-qlab sell" x="${W - mR - 6}" y="${mT + plotH - 8}" text-anchor="end">Fantasma documentati</text>`
+      + `<text class="vcs-qlab sell" x="${W - mR - 6}" y="${mT + plotH - 8}" text-anchor="end">Documentati ma improbabili</text>`
       + `<text class="vcs-qlab" x="${mL + 6}" y="${mT + 14}">Reali ma indietro</text>`
       + `<text class="vcs-qlab" x="${mL + 6}" y="${mT + plotH - 8}">Speculativi</text>`;
 
@@ -1648,7 +1753,7 @@ const VCView = (() => {
       return `<circle class="vc-pt${p.id === State.selectedId ? ' sel' : ''}" data-id="${p.id}" data-tip="${tip.replace(/"/g, '&quot;')}" cx="${xf(p.score).toFixed(1)}" cy="${yf(p.vc.score).toFixed(1)}" r="${r.toFixed(1)}" fill="var(--vc-${p.vc.rating.toLowerCase()})"/>`;
     }).join('');
 
-    const chart = `<svg class="vcs-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Scatter: score documentale contro VerifiCore score, ${pts.length} progetti; il quadrante in basso a destra raccoglie i fantasma documentati.">`
+    const chart = `<svg class="vcs-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Scatter: score documentale contro VerifiCore score, ${pts.length} progetti; il quadrante in basso a destra raccoglie i progetti documentati ma improbabili.">`
       + grid + axes + quads + dots + `</svg>`;
 
     // distribuzione rating + KPI (dal recompute, perimetro corrente)
@@ -1676,7 +1781,7 @@ const VCView = (() => {
       const pt = e.target.closest('.vc-pt');
       if (!pt) return;
       update({ selectedId: pt.dataset.id });
-      document.getElementById('s-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showView('richieste');   // il dossier vive nella vista Richieste
     });
     box.addEventListener('pointermove', e => {
       const pt = e.target.closest('.vc-pt');
@@ -1805,7 +1910,7 @@ const Forecast = (() => {
         + `<div class="fc-side-note">${d.filtered
             ? 'Curva ricalcolata sul perimetro filtrato; la banda Terna (confronto di sistema) è nascosta.'
             : 'Al 2030 lo scenario centrale (' + fmt(mid[chkI]) + ' GW) cade nella banda 1,5–2 GW dichiarata da Terna: auto-validazione del modello.'}${d.engine === 'vc'
-            ? ' Motore Tier × VerifiCore: sul campione le p sono per progetto (la probabilità migra dai fantasma verso i solidi, a parità di totale); il bucket resta stimato per tier, i tempi restano governati dal tier documentale.'
+            ? ' Motore Tier × VerifiCore: sul campione le probabilità sono calcolate per singolo progetto (si spostano dai progetti improbabili verso quelli solidi, a parità di totale); il bucket resta stimato per tier e le tempistiche restano governate dal tier documentale.'
             : ''}</div>`
       + `</div></div>`;
   }
@@ -1872,11 +1977,11 @@ const RZView = (() => {
 
     box.innerHTML = `<div class="rz">`
       + `<h3>Dimensionamento probabilistico dei rinforzi (microzona)</h3>`
-      + `<p class="desc">Il rating 8.1 aggregato per microzona diventa input diretto dei modelli di sviluppo rete: capacità da pianificare (p pura, senza rampa temporale), non realizzo a una data.</p>`
+      + `<p class="desc">Il rating 8.1 aggregato per microzona diventa un input diretto dei modelli di sviluppo della rete: capacità da pianificare (p pura, senza rampa temporale), non realizzo a una data.</p>`
       + kpi
       + `<div class="rz-grid"><div><div class="rz-h">Nominale vs atteso per area di rete</div>${bars}${leg}</div>`
       + `<div><div class="rz-h">Top microzone per coda nominale</div><div class="rz-tabwrap">${tab}</div></div></div>`
-      + `<div class="rz-note">La provincia è la microzona: campione e aggregato provinciale hanno la stessa risoluzione (il nodo AT è noto solo per il campione e resta a livello di dossier). Rating puntuale sul campione analizzato da VerifiCore; il resto della coda è stimato per tier. Sulla mappa, la densità in modalità «Attesa» mostra dove la coda si sgonfia.</div>`
+      + `<div class="rz-note">La provincia è la microzona: campione e aggregato provinciale hanno la stessa risoluzione (il nodo AT è noto solo per il campione e resta a livello di dossier). Il rating puntuale riguarda il campione analizzato da VerifiCore; il resto della coda è stimato per tier. Sulla mappa, la densità in modalità «Attesa» mostra dove la coda si sgonfia.</div>`
       + `</div>`;
   }
 
@@ -1938,6 +2043,12 @@ function init() {
     '<li id="diag-vc"><span class="ok">' + (vcN === P.progetti.length && vcCal && vcCp ? '✓' : '✗') + '</span> VerifiCore — rating su ' + vcN + '/' + P.progetti.length +
     ' · Σ mw·p campione = ' + fmt(vcSum / 1000) + ' GW (tier-based ' + fmt(tierSum / 1000) + ', k=' + (P.scenari.p_engine ? P.scenari.p_engine.k : '—') + ')' +
     ' · checkpoint 2030 engine vc = ' + fmt(cp30vc) + ' GW</li>';
+
+  // navigazione a viste dalla sidebar (delegata: 1 listener)
+  document.getElementById('side-nav').addEventListener('click', e => {
+    const btn = e.target.closest('[data-view]');
+    if (btn) showView(btn.dataset.view);
+  });
 
   // F4 — chip filtro/scenario: ogni gruppo è a selezione singola (radio-like) → update() sincrono
   document.querySelectorAll('#s-filtri .chips[data-filter]').forEach(group => {
